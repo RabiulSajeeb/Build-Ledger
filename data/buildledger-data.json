@@ -1,23 +1,13 @@
 {
-  "version": 3,
   "app": "BuildLedger",
-  "exportedAt": "2026-12-11T11:29:12.106Z",
-  "locations": [
-    "Basement",
-    "Ground Floor",
-    "1st Floor",
-    "2nd Floor",
-    "Roof / Parapet",
-    "Site General"
-  ],
-  "categories": [
-    "Materials",
-    "Labor",
-    "Steel / Rod",
-    "Cement & Sand",
-    "Electrical & Plumbing",
-    "Finishing",
-    "Transport & Misc"
-  ],
-  "entries": []
+  "version": "4.5",
+  "updatedAt": "2026-12-11T11:38:29.832Z",
+  "meta": {
+    "projectName": "Greenview Heights — Tower A",
+    "projectLocation": "Plot 14, Sector 7, Uttara, Dhaka",
+    "currency": "৳",
+    "savedCustomCategories": [],
+    "savedCustomWorkLocations": []
+  },
+  "expenses": []
 }
