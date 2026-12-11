@@ -1,7 +1,7 @@
 {
   "app": "BuildLedger",
   "version": "4.6",
-  "updatedAt": "2026-12-11T15:19:25.679Z",
+  "updatedAt": "2026-12-11T15:21:05.725Z",
   "meta": {
     "projectName": "Jolshiri- Maj Gen Aftab",
     "projectLocation": "Plot 14, Sector 7, Uttara, Dhaka",
@@ -30,9 +30,9 @@
   "expenses": [
     {
       "id": "exp-1797002283220-dxrvu",
-      "date": "2026-12-11",
-      "workLocation": "First Floor",
-      "category": "Materials",
+      "date": "2026-08-19",
+      "workLocation": "Overall (সামগ্রিক)",
+      "category": "Plan (পরিকল্পনা)",
       "description": "প্লান পাশের আবেদনের জন্য ১২ টি ১০০ টাকা মূল্যমানের স্ট্যাম্প ক্রয়",
       "qty": 12,
       "hasQty": true,
@@ -50,7 +50,7 @@
       "vendor": "",
       "attachments": [],
       "attachment": null,
-      "updatedAt": "2026-12-11T15:18:03.220Z"
+      "updatedAt": "2026-12-11T15:21:04.807Z"
     }
   ]
 }
