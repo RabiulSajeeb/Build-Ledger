@@ -1,15 +1,28 @@
 {
   "app": "BuildLedger",
-  "version": "4.5",
-  "updatedAt": "2026-12-11T14:22:55.193Z",
+  "version": "4.6",
+  "updatedAt": "2026-12-11T15:10:48.552Z",
   "meta": {
     "projectName": "Maj Gen Aftab",
-    "projectLocation": "Plot 14, Sector 7, Uttara, Dhaka",
+    "projectLocation": "11",
     "currency": "৳",
     "savedCustomCategories": [],
     "savedCustomWorkLocations": [
       "Foundation (ভিত্তি)"
-    ]
+    ],
+    "gdrive": {
+      "clientId": "",
+      "folderInput": "",
+      "fileName": "buildledger-data.json",
+      "autoSave": true
+    },
+    "github": {
+      "owner": "RabiulSajeeb",
+      "repo": "Build-Ledger",
+      "path": "data/buildledger-data.json",
+      "branch": "main",
+      "autoSync": true
+    }
   },
   "expenses": [
     {
