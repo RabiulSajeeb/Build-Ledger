@@ -1,13 +1,15 @@
 {
   "app": "BuildLedger",
   "version": "4.5",
-  "updatedAt": "2026-12-11T12:23:45.522Z",
+  "updatedAt": "2026-12-11T12:26:46.741Z",
   "meta": {
     "projectName": "Greenview Heights — Tower A",
     "projectLocation": "Plot 14, Sector 7, Uttara, Dhaka",
     "currency": "৳",
     "savedCustomCategories": [],
-    "savedCustomWorkLocations": []
+    "savedCustomWorkLocations": [
+      "Foundation (ভিত্তি)"
+    ]
   },
   "expenses": [
     {
