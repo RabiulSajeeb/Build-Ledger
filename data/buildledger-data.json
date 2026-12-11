@@ -1,7 +1,7 @@
 {
   "app": "BuildLedger",
   "version": "4.5",
-  "updatedAt": "2026-12-11T12:26:46.741Z",
+  "updatedAt": "2026-12-11T12:27:47.524Z",
   "meta": {
     "projectName": "Greenview Heights — Tower A",
     "projectLocation": "Plot 14, Sector 7, Uttara, Dhaka",
@@ -12,6 +12,30 @@
     ]
   },
   "expenses": [
+    {
+      "id": "exp-1796992042458-4ve3k",
+      "date": "2026-12-11",
+      "workLocation": "Foundation (ভিত্তি)",
+      "category": "Steel & Rebar",
+      "description": "রড কিনা",
+      "qty": 0,
+      "hasQty": false,
+      "unit": "Bags",
+      "rate": 0,
+      "hasRate": false,
+      "amountMode": "whole",
+      "baseTotal": 2345,
+      "extraAmount": 0,
+      "extraReason": "",
+      "total": 2345,
+      "paidAmount": 2345,
+      "mode": "Cash",
+      "status": "Paid",
+      "vendor": "",
+      "attachments": [],
+      "attachment": null,
+      "updatedAt": "2026-12-11T12:27:22.458Z"
+    },
     {
       "id": "exp-1796991019538-lg5jc",
       "date": "2026-01-31",
