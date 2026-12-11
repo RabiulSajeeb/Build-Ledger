@@ -1,13 +1,14 @@
 {
   "app": "BuildLedger",
   "version": "4.6",
-  "updatedAt": "2026-12-11T15:28:25.354Z",
+  "updatedAt": "2026-12-11T15:37:42.190Z",
   "meta": {
     "projectName": "Jolshiri- Maj Gen Aftab",
     "projectLocation": "Plot 14, Sector 7, Uttara, Dhaka",
     "currency": "৳",
     "savedCustomCategories": [
-      "Plan (পরিকল্পনা)"
+      "Plan (পরিকল্পনা)",
+      "Security (সিকিউরিটি)"
     ],
     "savedCustomWorkLocations": [
       "Foundation (ভিত্তি)",
