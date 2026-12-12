@@ -199,9 +199,9 @@
                             </div>
                             <span id="folder-status-pill"
                                 class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-white/70 text-slate-600 border border-slate-200/90"
-                                title="Local folder, Google Drive & GitHub storage status">
-                                <i data-lucide="folder" class="w-3.5 h-3.5 text-slate-400"></i>
-                                <span id="folder-status-text">Folder: Not Linked</span>
+                                title="GitHub repository storage status">
+                                <i data-lucide="git-branch" class="w-3.5 h-3.5 text-slate-400"></i>
+                                <span id="folder-status-text">GitHub: Not Linked</span>
                             </span>
                         </div>
                         <div id="project-location-wrap" class="flex items-start gap-1.5 text-sm text-slate-600 mt-1 pl-0.5 w-full">
@@ -214,7 +214,7 @@
                     </div>
                 </div>
 
-                <!-- Right: Controls Toolbar -->
+                <!-- Right: Controls Toolbar (GitHub Only) -->
                 <div class="flex flex-wrap items-center gap-2">
                     <div class="ctrl-44 inline-flex items-center p-1 rounded-xl bg-white/70 border border-slate-200/90 shadow-2xs" role="group" aria-label="Language Switcher">
                         <button type="button" id="lang-en-btn"
@@ -242,42 +242,16 @@
                         </button>
                     </div>
 
-                    <button type="button" id="btn-select-folder"
-                        class="ctrl-44 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs sm:text-sm font-semibold glass-input hover:bg-white text-slate-800 border border-slate-200/90 transition-colors cursor-pointer">
-                        <i data-lucide="folder-open" class="w-4 h-4 text-amber-600"></i>
-                        <span id="lbl-btn-folder">Folder</span>
-                    </button>
-
-                    <input type="file" id="select-target-file-input" accept=".json,application/json" class="hidden">
-                    <button type="button" id="btn-select-file"
-                        class="ctrl-44 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs sm:text-sm font-semibold glass-input hover:bg-white text-slate-800 border border-slate-200/90 transition-colors cursor-pointer">
-                        <i data-lucide="file-cog" class="w-4 h-4 text-sky-600"></i>
-                        <span id="lbl-btn-select-file">Select File</span>
-                    </button>
-
                     <button type="button" id="btn-save-folder" disabled
                         class="ctrl-44 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50/90 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer">
-                        <i data-lucide="hard-drive-download" class="w-4 h-4"></i>
-                        <span id="lbl-btn-save-folder" class="hidden sm:inline">Save</span>
-                    </button>
-
-                    <button type="button" id="btn-open-gdrive"
-                        class="ctrl-44 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-blue-50/95 hover:bg-blue-100 text-blue-800 border border-blue-200 transition-colors cursor-pointer">
-                        <i data-lucide="cloud-upload" class="w-4 h-4 text-blue-600"></i>
-                        <span id="lbl-btn-gdrive">Drive</span>
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        <span id="lbl-btn-save-folder" class="hidden sm:inline">Push</span>
                     </button>
 
                     <button type="button" id="btn-open-github"
                         class="ctrl-44 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 hover:bg-slate-900 text-white border border-slate-700 transition-colors cursor-pointer">
                         <i data-lucide="git-branch" class="w-4 h-4 text-amber-400"></i>
                         <span id="lbl-btn-github">GitHub Sync</span>
-                    </button>
-
-                    <input type="file" id="import-json-input" accept=".json,application/json" class="hidden">
-                    <button type="button" id="btn-import-json"
-                        class="ctrl-44 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs sm:text-sm font-semibold glass-input hover:bg-white text-slate-700 border border-slate-200/90 transition-colors cursor-pointer">
-                        <i data-lucide="upload" class="w-4 h-4 text-indigo-600"></i>
-                        <span id="lbl-btn-import" class="hidden md:inline">Restore</span>
                     </button>
 
                     <div class="relative">
@@ -769,11 +743,7 @@
 
                     <div class="px-5 py-4 bg-white/50 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-3 no-print">
-                            <span id="storage-sync-note" class="text-xs font-medium text-slate-600">Auto-saved locally</span>
-                            <span class="text-slate-300">•</span>
-                            <button type="button" id="btn-backup-json" class="text-xs font-semibold text-indigo-700 hover:underline transition-colors cursor-pointer">
-                                Backup JSON
-                            </button>
+                            <span id="storage-sync-note" class="text-xs font-medium text-slate-600">GitHub storage ready</span>
                             <span class="text-slate-300">•</span>
                             <button type="button" id="btn-load-sample-footer" class="text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer">
                                 + Sample Data
@@ -796,13 +766,13 @@
     <!-- FOOTER -->
     <footer class="glass-footer mt-auto no-print">
         <div class="max-w-[1680px] mx-auto px-3 sm:px-5 lg:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
-            <span id="footer-autosave-label" class="font-medium text-slate-600">Auto-saved to browser &amp; linked storage</span>
+            <span id="footer-autosave-label" class="font-medium text-slate-600">Synced with GitHub repository</span>
             <span id="footer-attribution" class="font-semibold text-slate-800 sm:ml-auto">conceptualized by Rabiul Islam</span>
         </div>
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- 4. MODALS (Save Dropdown Prompt, Receipt, Drive, GitHub, Export, Extra, Confirm) -->
+    <!-- 4. MODALS (Save Dropdown Prompt, Receipt, GitHub, Export, Extra, Confirm) -->
     <!-- ===================================================================== -->
 
     <!-- Custom / Other Dropdown Option Save Confirmation Popup (Category & Work Location) -->
@@ -870,77 +840,7 @@
         </div>
     </div>
 
-    <!-- B. Direct Google Drive Folder Sync & Save Modal -->
-    <div id="gdrive-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center">
-                        <i data-lucide="cloud-upload" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 id="gd-title" class="text-base font-bold">Google Drive Folder Sync</h3>
-                        <p id="gd-sub" class="text-xs text-slate-400">Save &amp; extract simultaneously with Local Folder</p>
-                    </div>
-                </div>
-                <button type="button" id="gd-close" class="w-10 h-10 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="p-6 space-y-4">
-                <div>
-                    <label for="gd-client-id" id="gd-lbl-client" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Google OAuth Client ID</label>
-                    <input type="text" id="gd-client-id" placeholder="xxxx.apps.googleusercontent.com"
-                        class="ctrl-44 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-mono text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
-                </div>
-
-                <div>
-                    <label for="gd-folder-input" id="gd-lbl-folder" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Target Google Drive Folder URL or ID</label>
-                    <input type="text" id="gd-folder-input" placeholder="https://drive.google.com/drive/folders/... or Folder ID"
-                        class="ctrl-44 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-mono text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
-                </div>
-
-                <div>
-                    <label for="gd-filename" id="gd-lbl-filename" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">File Name in Drive</label>
-                    <input type="text" id="gd-filename" value="buildledger-data.json"
-                        class="ctrl-44 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-mono text-slate-800 focus:border-blue-500 focus:bg-white focus:outline-none">
-                </div>
-
-                <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer select-none">
-                    <div>
-                        <div id="gd-autosave-title" class="text-xs sm:text-sm font-bold text-slate-800">Auto-save &amp; sync with Google Drive</div>
-                        <div id="gd-autosave-sub" class="text-[11px] text-slate-500">Saves simultaneously alongside Local Folder whenever configured</div>
-                    </div>
-                    <input type="checkbox" id="gd-auto-save" class="w-4 h-4 rounded accent-blue-600 cursor-pointer">
-                </label>
-
-                <p id="gd-help-note" class="text-xs text-slate-500 leading-relaxed bg-blue-50/70 border border-blue-200/70 rounded-xl p-3">
-                    When both a Local Folder and a Google Drive location are configured, updates save to both places simultaneously and records are extracted &amp; merged from both locations on connect.
-                </p>
-            </div>
-
-            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                <button type="button" id="gd-load-btn"
-                    class="ctrl-44 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs sm:text-sm font-semibold text-blue-800 bg-blue-50 border border-blue-200 hover:bg-blue-100 transition-colors cursor-pointer">
-                    <i data-lucide="cloud-download" class="w-4 h-4"></i>
-                    <span id="gd-load-label">Extract &amp; Sync</span>
-                </button>
-                <div class="flex items-center gap-2 ml-auto">
-                    <button type="button" id="gd-cancel" class="ctrl-44 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 transition-colors cursor-pointer">
-                        Cancel
-                    </button>
-                    <button type="button" id="gd-upload-btn"
-                        class="ctrl-44 inline-flex items-center gap-2 px-5 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition-colors cursor-pointer">
-                        <i data-lucide="cloud-upload" class="w-4 h-4"></i>
-                        <span id="gd-upload-label">Connect &amp; Save</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- B2. GitHub Contents API Sync Modal -->
+    <!-- B. GitHub Contents API Sync Modal -->
     <div id="github-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
         <div class="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
             <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
@@ -950,7 +850,7 @@
                     </div>
                     <div>
                         <h3 id="gh-title" class="text-base font-bold">GitHub Repository Sync</h3>
-                        <p id="gh-sub" class="text-xs text-slate-400">Contents API (GET + PUT with SHA &amp; 409 retry)</p>
+                        <p id="gh-sub" class="text-xs text-slate-400">GitHub Contents API • Single Source of Truth</p>
                     </div>
                 </div>
                 <button type="button" id="gh-close" class="w-10 h-10 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer">
@@ -1002,7 +902,7 @@
                 <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer select-none">
                     <div>
                         <div id="gh-autosync-title" class="text-xs sm:text-sm font-bold text-slate-800">Auto-Sync changes to GitHub</div>
-                        <div id="gh-autosync-sub" class="text-[11px] text-slate-500">Pulls &amp; merges remote data first, then pushes updates automatically</div>
+                        <div id="gh-autosync-sub" class="text-[11px] text-slate-500">Automatically pushes updates to your GitHub repository file</div>
                     </div>
                     <input type="checkbox" id="gh-auto-sync" class="w-4 h-4 rounded accent-slate-900 cursor-pointer">
                 </label>
@@ -1017,7 +917,7 @@
                 <button type="button" id="gh-pull-btn"
                     class="ctrl-44 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 bg-white border border-slate-300 hover:bg-slate-100 transition-colors cursor-pointer">
                     <i data-lucide="download-cloud" class="w-4 h-4 text-amber-600"></i>
-                    <span id="gh-pull-label">Pull &amp; Merge</span>
+                    <span id="gh-pull-label">Pull from GitHub</span>
                 </button>
                 <div class="flex items-center gap-2 ml-auto">
                     <button type="button" id="gh-cancel" class="ctrl-44 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 transition-colors cursor-pointer">
@@ -1026,7 +926,7 @@
                     <button type="button" id="gh-save-sync-btn"
                         class="ctrl-44 inline-flex items-center gap-2 px-5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition-colors cursor-pointer">
                         <i data-lucide="upload-cloud" class="w-4 h-4 text-amber-400"></i>
-                        <span id="gh-save-sync-label">Save &amp; Sync</span>
+                        <span id="gh-save-sync-label">Save &amp; Push</span>
                     </button>
                 </div>
             </div>
@@ -1226,13 +1126,13 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- APPLICATION LOGIC                                                     -->
+    <!-- APPLICATION LOGIC (GITHUB-ONLY STORAGE)                              -->
     <!-- ===================================================================== -->
     <script>
         (function () {
             'use strict';
 
-            const CURRENT_APP_VERSION = '4.6';
+            const CURRENT_APP_VERSION = '4.7';
             const STORAGE_VERSION_KEY = 'buildledger_schema_version';
             const STORAGE_EXPENSES_KEY = 'buildledger_v3_expenses';
             const STORAGE_META_KEY = 'buildledger_v3_meta';
@@ -1254,7 +1154,7 @@
                 'buildledger_v1_meta',
                 'buildledger_meta'
             ];
-            const LOCAL_FOLDER_FILE = 'buildledger-data.json';
+            const DEFAULT_GITHUB_PATH = 'data/buildledger-data.json';
             const MAX_PDF_BYTES = 2.5 * 1024 * 1024;
 
             const PRESET_WORK_LOCATIONS = [
@@ -1505,20 +1405,13 @@
                 filterSearch: '',
                 filterCategory: 'ALL',
                 filterStatus: 'ALL',
-                targetFileName: LOCAL_FOLDER_FILE,
                 amountMode: 'rate',
                 savedCustomCategories: [],
                 savedCustomWorkLocations: [],
-                gdrive: {
-                    clientId: '',
-                    folderInput: '',
-                    fileName: LOCAL_FOLDER_FILE,
-                    autoSave: true
-                },
                 github: {
                     owner: 'RabiulSajeeb',
                     repo: 'Build-Ledger',
-                    path: 'data/buildledger-data.json',
+                    path: DEFAULT_GITHUB_PATH,
                     branch: 'main',
                     autoSync: true,
                     persistToken: false,
@@ -1527,13 +1420,9 @@
                 expenses: []
             };
 
-            let folderHandle = null;
             let draftAttachments = [];
             let activeViewerAttachments = [];
             let activeViewerEntry = null;
-            let gdriveAccessToken = null;
-            let gdriveTokenExpiry = 0;
-            let gdriveSyncTimer = null;
             let githubSyncTimer = null;
             let githubSyncInFlight = false;
             let manualTotalEdited = false;
@@ -1550,21 +1439,10 @@
                 projectLocation: document.getElementById('project-location'),
                 folderStatusPill: document.getElementById('folder-status-pill'),
                 folderStatusText: document.getElementById('folder-status-text'),
-                btnSelectFolder: document.getElementById('btn-select-folder'),
-                lblBtnFolder: document.getElementById('lbl-btn-folder'),
-                selectTargetFileInput: document.getElementById('select-target-file-input'),
-                btnSelectFile: document.getElementById('btn-select-file'),
-                lblBtnSelectFile: document.getElementById('lbl-btn-select-file'),
                 btnSaveFolder: document.getElementById('btn-save-folder'),
                 lblBtnSaveFolder: document.getElementById('lbl-btn-save-folder'),
-                btnOpenGdrive: document.getElementById('btn-open-gdrive'),
-                lblBtnGdrive: document.getElementById('lbl-btn-gdrive'),
                 btnOpenGithub: document.getElementById('btn-open-github'),
                 lblBtnGithub: document.getElementById('lbl-btn-github'),
-                importJsonInput: document.getElementById('import-json-input'),
-                btnImportJson: document.getElementById('btn-import-json'),
-                lblBtnImport: document.getElementById('lbl-btn-import'),
-                btnBackupJson: document.getElementById('btn-backup-json'),
                 storageSyncNote: document.getElementById('storage-sync-note'),
                 currencySelect: document.getElementById('currency-select'),
                 activeDatePicker: document.getElementById('active-date-picker'),
@@ -1737,18 +1615,6 @@
                 rmTabsBar: document.getElementById('rm-tabs-bar'),
                 rmImg: document.getElementById('rm-img'),
                 rmPdf: document.getElementById('rm-pdf'),
-
-                gdriveModal: document.getElementById('gdrive-modal'),
-                gdClose: document.getElementById('gd-close'),
-                gdCancel: document.getElementById('gd-cancel'),
-                gdClientId: document.getElementById('gd-client-id'),
-                gdFolderInput: document.getElementById('gd-folder-input'),
-                gdFilename: document.getElementById('gd-filename'),
-                gdAutoSave: document.getElementById('gd-auto-save'),
-                gdLoadBtn: document.getElementById('gd-load-btn'),
-                gdLoadLabel: document.getElementById('gd-load-label'),
-                gdUploadBtn: document.getElementById('gd-upload-btn'),
-                gdUploadLabel: document.getElementById('gd-upload-label'),
 
                 githubModal: document.getElementById('github-modal'),
                 ghTitle: document.getElementById('gh-title'),
@@ -2065,20 +1931,18 @@
                         const prefs = JSON.parse(rawPrefs);
                         if (prefs.lang === 'bn' || prefs.lang === 'en') state.lang = prefs.lang;
                         if (typeof prefs.fontScale === 'number' && prefs.fontScale >= 80 && prefs.fontScale <= 140) state.fontScale = prefs.fontScale;
-                        if (prefs.targetFileName) state.targetFileName = prefs.targetFileName;
                         if (Array.isArray(prefs.savedCustomCategories)) {
                             state.savedCustomCategories = [...new Set([...state.savedCustomCategories, ...prefs.savedCustomCategories.map(c => String(c).trim()).filter(Boolean)])];
                         }
                         if (Array.isArray(prefs.savedCustomWorkLocations)) {
                             state.savedCustomWorkLocations = [...new Set([...state.savedCustomWorkLocations, ...prefs.savedCustomWorkLocations.map(c => String(c).trim()).filter(Boolean)])];
                         }
-                        if (prefs.gdrive) state.gdrive = { ...state.gdrive, ...prefs.gdrive };
                         if (prefs.github) {
                             state.github = {
                                 ...state.github,
                                 owner: prefs.github.owner || 'RabiulSajeeb',
                                 repo: prefs.github.repo || 'Build-Ledger',
-                                path: prefs.github.path || 'data/buildledger-data.json',
+                                path: prefs.github.path || DEFAULT_GITHUB_PATH,
                                 branch: prefs.github.branch || 'main',
                                 autoSync: prefs.github.autoSync !== undefined ? Boolean(prefs.github.autoSync) : true,
                                 persistToken: Boolean(prefs.github.persistToken),
@@ -2101,72 +1965,24 @@
                 }
             }
 
-            function isGdriveConfigured() {
-                return Boolean(state.gdrive && state.gdrive.clientId && state.gdrive.clientId.trim());
-            }
-
-            function isGdriveConnected() {
-                return isGdriveConfigured() && Boolean(gdriveAccessToken) && Date.now() < gdriveTokenExpiry;
-            }
-
             function updateFolderBadge() {
                 const bn = state.lang === 'bn';
-                const targetFile = state.targetFileName || LOCAL_FOLDER_FILE;
-                const hasLocal = Boolean(folderHandle);
-                const hasDrive = isGdriveConnected();
-                const driveConfigured = isGdriveConfigured();
                 const ghConfigured = isGithubConfigured();
+                const gh = state.github || {};
 
-                if (hasLocal && hasDrive) {
+                if (ghConfigured) {
                     el.folderStatusText.textContent = bn
-                        ? `লোকাল (${folderHandle.name}) + গুগল ড্রাইভ`
-                        : `Local (${folderHandle.name}) + Google Drive`;
+                        ? `গিটহাব: ${gh.owner}/${gh.repo} (${gh.path})`
+                        : `GitHub: ${gh.owner}/${gh.repo} (${gh.path})`;
                     el.folderStatusPill.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-emerald-50/95 text-emerald-800 border border-emerald-300';
-                    el.btnSaveFolder.disabled = false;
-                } else if (hasLocal && driveConfigured) {
-                    el.folderStatusText.textContent = bn
-                        ? `লোকাল (${folderHandle.name}) + ড্রাইভ (প্রস্তুত)`
-                        : `Local (${folderHandle.name}) + Drive (Ready)`;
-                    el.folderStatusPill.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-emerald-50/90 text-emerald-800 border border-emerald-200';
-                    el.btnSaveFolder.disabled = false;
-                } else if (hasLocal) {
-                    el.folderStatusText.textContent = `${folderHandle.name} → ${targetFile}`;
-                    el.folderStatusPill.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-emerald-50/90 text-emerald-800 border border-emerald-200';
-                    el.btnSaveFolder.disabled = false;
-                } else if (hasDrive) {
-                    const driveName = (state.gdrive.fileName || targetFile);
-                    el.folderStatusText.textContent = bn
-                        ? `গুগল ড্রাইভ → ${driveName}`
-                        : `Google Drive → ${driveName}`;
-                    el.folderStatusPill.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-blue-50/90 text-blue-800 border border-blue-200';
-                    el.btnSaveFolder.disabled = false;
-                } else if (driveConfigured) {
-                    el.folderStatusText.textContent = bn
-                        ? `ড্রাইভ কনফিগারকৃত • ${targetFile}`
-                        : `Drive Configured • ${targetFile}`;
-                    el.folderStatusPill.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-blue-50/70 text-blue-700 border border-blue-200/80';
-                    el.btnSaveFolder.disabled = false;
-                } else if (ghConfigured) {
-                    el.folderStatusText.textContent = bn
-                        ? `গিটহাব (${state.github.owner}/${state.github.repo})`
-                        : `GitHub (${state.github.owner}/${state.github.repo})`;
-                    el.folderStatusPill.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-slate-900/10 text-slate-800 border border-slate-300';
                     el.btnSaveFolder.disabled = false;
                 } else {
                     el.folderStatusText.textContent = bn
-                        ? `ফাইল: ${targetFile}`
-                        : `File: ${targetFile}`;
+                        ? 'গিটহাব সংযুক্ত নয়'
+                        : 'GitHub: Not Linked';
                     el.folderStatusPill.className = 'inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-white/70 text-slate-600 border border-slate-200/90';
                     el.btnSaveFolder.disabled = true;
                 }
-            }
-
-            async function ensureFolderWritePermission(handle) {
-                if (!handle) return false;
-                const opts = { mode: 'readwrite' };
-                if ((await handle.queryPermission(opts)) === 'granted') return true;
-                if ((await handle.requestPermission(opts)) === 'granted') return true;
-                return false;
             }
 
             function buildExportPayload() {
@@ -2180,16 +1996,10 @@
                         currency: state.currency,
                         savedCustomCategories: state.savedCustomCategories,
                         savedCustomWorkLocations: state.savedCustomWorkLocations,
-                        gdrive: {
-                            clientId: state.gdrive.clientId || '',
-                            folderInput: state.gdrive.folderInput || '',
-                            fileName: state.gdrive.fileName || LOCAL_FOLDER_FILE,
-                            autoSave: state.gdrive.autoSave !== false
-                        },
                         github: {
                             owner: state.github.owner || 'RabiulSajeeb',
                             repo: state.github.repo || 'Build-Ledger',
-                            path: state.github.path || 'data/buildledger-data.json',
+                            path: state.github.path || DEFAULT_GITHUB_PATH,
                             branch: state.github.branch || 'main',
                             autoSync: state.github.autoSync !== false
                         }
@@ -2230,7 +2040,7 @@
                 return {
                     owner: String(gh.owner || 'RabiulSajeeb').trim(),
                     repo: String(gh.repo || 'Build-Ledger').trim(),
-                    path: normalizeGithubRepoPath(gh.path || 'data/buildledger-data.json'),
+                    path: normalizeGithubRepoPath(gh.path || DEFAULT_GITHUB_PATH),
                     branch: String(gh.branch || 'main').trim() || 'main',
                     autoSync: gh.autoSync !== false,
                     persistToken: Boolean(gh.persistToken),
@@ -2332,7 +2142,7 @@
                 return result;
             }
 
-            function mergeRemotePayloadIntoState(parsed) {
+            function replaceStateFromRemotePayload(parsed) {
                 if (!parsed || typeof parsed !== 'object') return false;
                 if (parsed.meta) {
                     if (document.activeElement !== el.projectName && parsed.meta.projectName !== undefined) {
@@ -2343,16 +2153,18 @@
                     }
                     if (parsed.meta.currency) state.currency = parsed.meta.currency;
                     if (Array.isArray(parsed.meta.savedCustomCategories)) {
-                        state.savedCustomCategories = [...new Set([...state.savedCustomCategories, ...parsed.meta.savedCustomCategories.map(c => String(c).trim()).filter(Boolean)])];
+                        state.savedCustomCategories = [...new Set(parsed.meta.savedCustomCategories.map(c => String(c).trim()).filter(Boolean))];
                     }
                     if (Array.isArray(parsed.meta.savedCustomWorkLocations)) {
-                        state.savedCustomWorkLocations = [...new Set([...state.savedCustomWorkLocations, ...parsed.meta.savedCustomWorkLocations.map(l => String(l).trim()).filter(Boolean)])];
+                        state.savedCustomWorkLocations = [...new Set(parsed.meta.savedCustomWorkLocations.map(l => String(l).trim()).filter(Boolean))];
                     }
                 }
                 const remoteList = Array.isArray(parsed.expenses)
                     ? parsed.expenses
                     : (Array.isArray(parsed.entries) ? parsed.entries : (Array.isArray(parsed) ? parsed : []));
-                state.expenses = mergeExpenseLists(state.expenses, remoteList);
+                state.expenses = remoteList
+                    .map((item, i) => normalizeLegacyEntry(item, i))
+                    .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
                 return true;
             }
 
@@ -2368,28 +2180,28 @@
                 populateTranslatedDropdowns();
             }
 
-            async function pullAndMergeFromGithub(notify = true) {
+            async function pullFromGithub(notify = true) {
                 const cfg = getGithubConfigSnapshot();
                 const remote = await githubGetFile(cfg);
                 if (remote.exists && remote.parsed) {
-                    mergeRemotePayloadIntoState(remote.parsed);
+                    replaceStateFromRemotePayload(remote.parsed);
                     saveCacheOnly();
                     syncHeaderInputsFromState();
                     renderAll();
                     if (notify) {
                         showToast(state.lang === 'bn'
-                            ? `গিটহাব থেকে তথ্য যুক্ত হয়েছে (${state.expenses.length}টি রেকর্ড)`
-                            : `Pulled & merged from GitHub (${state.expenses.length} records)`);
+                            ? `গিটহাব থেকে তথ্য লোড হয়েছে (${state.expenses.length}টি রেকর্ড)`
+                            : `Pulled from GitHub (${state.expenses.length} records)`);
                     }
                 } else if (notify) {
                     showToast(state.lang === 'bn'
-                        ? 'গিটহাবে ফাইল নেই; সেভ করলে নতুন ফাইল তৈরি হবে।'
-                        : 'Remote file not found yet; syncing will create it.');
+                        ? 'গিটহাবে ফাইল নেই; পুশ করলে নতুন ফাইল তৈরি হবে।'
+                        : 'Remote file not found yet; pushing will create it.');
                 }
                 return remote;
             }
 
-            async function pushToGithubWithRetry(notify = false, overwriteRemote = false) {
+            async function pushToGithubWithRetry(notify = false) {
                 const cfg = getGithubConfigSnapshot();
                 if (!cfg.owner || !cfg.repo || !cfg.path || !cfg.token) return false;
                 if (githubSyncInFlight) return false;
@@ -2402,10 +2214,6 @@
                         if (notify) showToast(getErr.message || 'GitHub read failed.', 'error');
                         return false;
                     }
-                    if (!overwriteRemote && latestRemote.exists && latestRemote.parsed) {
-                        mergeRemotePayloadIntoState(latestRemote.parsed);
-                        saveCacheOnly();
-                    }
 
                     let currentSha = latestRemote.sha || state.github.sha || '';
                     const payload = buildExportPayload();
@@ -2415,10 +2223,6 @@
                     } catch (putErr) {
                         if (putErr && putErr.status === 409) {
                             const refreshed = await githubGetFile(cfg);
-                            if (!overwriteRemote && refreshed.exists && refreshed.parsed) {
-                                mergeRemotePayloadIntoState(refreshed.parsed);
-                                saveCacheOnly();
-                            }
                             currentSha = refreshed.sha || '';
                             await githubPutFile(buildExportPayload(), currentSha, cfg);
                         } else {
@@ -2428,10 +2232,9 @@
 
                     const nowTime = formatDigitsForLang(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
                     el.storageSyncNote.textContent = state.lang === 'bn'
-                        ? `গিটহাবে সিঙ্ক হয়েছে: ${cfg.owner}/${cfg.repo} (${nowTime})`
+                        ? `গিটহাবে সংরক্ষিত: ${cfg.owner}/${cfg.repo} (${nowTime})`
                         : `Synced to GitHub ${cfg.owner}/${cfg.repo} (${nowTime})`;
-                    syncHeaderInputsFromState();
-                    renderAll();
+                    updateFolderBadge();
                     if (notify) {
                         showToast(state.lang === 'bn'
                             ? `গিটহাবে সংরক্ষিত হয়েছে (${cfg.path})`
@@ -2453,7 +2256,7 @@
                 if (!isGithubConfigured() || state.github.autoSync === false) return;
                 clearTimeout(githubSyncTimer);
                 githubSyncTimer = setTimeout(() => {
-                    pushToGithubWithRetry(false, false);
+                    pushToGithubWithRetry(false);
                 }, 400);
             }
 
@@ -2461,7 +2264,7 @@
                 const gh = state.github || {};
                 el.ghOwner.value = gh.owner || 'RabiulSajeeb';
                 el.ghRepo.value = gh.repo || 'Build-Ledger';
-                el.ghPath.value = gh.path || 'data/buildledger-data.json';
+                el.ghPath.value = gh.path || DEFAULT_GITHUB_PATH;
                 el.ghBranch.value = gh.branch || 'main';
                 el.ghToken.value = readGithubToken();
                 el.ghPersistToken.checked = Boolean(gh.persistToken);
@@ -2480,7 +2283,7 @@
             function persistGithubModalFields() {
                 const owner = (el.ghOwner.value || 'RabiulSajeeb').trim();
                 const repo = (el.ghRepo.value || 'Build-Ledger').trim();
-                const path = normalizeGithubRepoPath(el.ghPath.value || 'data/buildledger-data.json');
+                const path = normalizeGithubRepoPath(el.ghPath.value || DEFAULT_GITHUB_PATH);
                 const branch = (el.ghBranch.value || 'main').trim() || 'main';
                 const autoSync = Boolean(el.ghAutoSync.checked);
                 const persistToken = Boolean(el.ghPersistToken.checked);
@@ -2511,6 +2314,14 @@
                 if (e.target === el.githubModal) closeGithubModal();
             });
 
+            el.btnSaveFolder.addEventListener('click', async () => {
+                if (!isGithubConfigured()) {
+                    openGithubModal();
+                    return;
+                }
+                await pushToGithubWithRetry(true);
+            });
+
             el.ghClearToken.addEventListener('click', () => {
                 el.ghToken.value = '';
                 el.ghPersistToken.checked = false;
@@ -2530,7 +2341,7 @@
                 try {
                     el.ghPullBtn.disabled = true;
                     el.ghSaveSyncBtn.disabled = true;
-                    await pullAndMergeFromGithub(true);
+                    await pullFromGithub(true);
                 } catch (err) {
                     showToast(err.message || 'GitHub pull failed.', 'error');
                 } finally {
@@ -2549,348 +2360,11 @@
                 try {
                     el.ghPullBtn.disabled = true;
                     el.ghSaveSyncBtn.disabled = true;
-                    const ok = await pushToGithubWithRetry(true, false);
+                    const ok = await pushToGithubWithRetry(true);
                     if (ok) closeGithubModal();
                 } finally {
                     el.ghPullBtn.disabled = false;
                     el.ghSaveSyncBtn.disabled = false;
-                }
-            });
-
-            async function readFromLocalFolder() {
-                if (!folderHandle) return null;
-                const targetName = state.targetFileName || LOCAL_FOLDER_FILE;
-                try {
-                    const granted = await ensureFolderWritePermission(folderHandle);
-                    if (!granted) return null;
-                    const fileHandle = await folderHandle.getFileHandle(targetName, { create: true });
-                    const file = await fileHandle.getFile();
-                    const text = await file.text();
-                    if (!text.trim()) return null;
-                    return JSON.parse(text);
-                } catch (err) {
-                    console.warn('Local folder read error:', err);
-                    return null;
-                }
-            }
-
-            async function writeToLocalFolder(silent = true) {
-                if (!folderHandle) return false;
-                const targetName = state.targetFileName || LOCAL_FOLDER_FILE;
-                try {
-                    const granted = await ensureFolderWritePermission(folderHandle);
-                    if (!granted) {
-                        if (!silent) showToast('Folder write permission was not granted.', 'error');
-                        return false;
-                    }
-                    const fileHandle = await folderHandle.getFileHandle(targetName, { create: true });
-                    const writable = await fileHandle.createWritable();
-                    await writable.write(JSON.stringify(buildExportPayload(), null, 2));
-                    await writable.close();
-                    return true;
-                } catch (err) {
-                    console.error('Local folder write error:', err);
-                    if (!silent) showToast('Could not write to local folder.', 'error');
-                    return false;
-                }
-            }
-
-            async function syncAllConfiguredTargets(notify = false, overwriteGithub = false) {
-                const payloadStr = JSON.stringify(buildExportPayload(), null, 2);
-                const nowTime = formatDigitsForLang(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
-                const hasLocal = Boolean(folderHandle);
-                const canDrive = isGdriveConnected() && (notify || state.gdrive.autoSave !== false);
-                const canGithub = isGithubConfigured() && (notify || overwriteGithub || state.github.autoSync !== false);
-
-                let localOk = false;
-                let driveOk = false;
-                let githubOk = false;
-
-                const tasks = [];
-                if (hasLocal) {
-                    tasks.push(writeToLocalFolder(true).then(ok => { localOk = ok; }));
-                }
-                if (canDrive) {
-                    const folderId = parseDriveFolderId(state.gdrive.folderInput);
-                    const fileName = (state.gdrive.fileName || state.targetFileName || LOCAL_FOLDER_FILE).replace(/[^a-zA-Z0-9._-]/g, '_');
-                    tasks.push(
-                        uploadPayloadToGoogleDrive(gdriveAccessToken, folderId, fileName, payloadStr)
-                            .then(() => { driveOk = true; })
-                            .catch(err => { console.warn('Google Drive sync error:', err); })
-                    );
-                }
-                if (canGithub) {
-                    tasks.push(
-                        pushToGithubWithRetry(false, overwriteGithub).then(ok => { githubOk = ok; })
-                    );
-                }
-
-                if (tasks.length > 0) await Promise.all(tasks);
-
-                const bn = state.lang === 'bn';
-                if (localOk && driveOk) {
-                    el.storageSyncNote.textContent = bn
-                        ? `লোকাল ফোল্ডার ও গুগল ড্রাইভে একসাথে সংরক্ষিত (${nowTime})`
-                        : `Saved simultaneously to Local Folder & Google Drive (${nowTime})`;
-                    if (notify) showToast(bn ? 'লোকাল ফোল্ডার ও গুগল ড্রাইভ উভয় স্থানে সংরক্ষিত হয়েছে!' : 'Saved simultaneously to Local Folder & Google Drive!');
-                } else if (localOk) {
-                    const targetName = state.targetFileName || LOCAL_FOLDER_FILE;
-                    el.storageSyncNote.textContent = bn
-                        ? `লোকাল ফোল্ডারে সংরক্ষিত: ${folderHandle.name}/${targetName} (${nowTime})`
-                        : `Auto-saved to ${folderHandle.name}/${targetName} (${nowTime})`;
-                    if (notify) showToast(`Saved to ${folderHandle.name}/${targetName}`);
-                } else if (driveOk) {
-                    const fileName = state.gdrive.fileName || state.targetFileName || LOCAL_FOLDER_FILE;
-                    el.storageSyncNote.textContent = bn
-                        ? `গুগল ড্রাইভে সংরক্ষিত: ${fileName} (${nowTime})`
-                        : `Saved to Google Drive: ${fileName} (${nowTime})`;
-                    if (notify) showToast(`Saved "${fileName}" to Google Drive!`);
-                } else if (githubOk) {
-                    el.storageSyncNote.textContent = bn
-                        ? `গিটহাবে সিঙ্ক হয়েছে: ${state.github.owner}/${state.github.repo} (${nowTime})`
-                        : `Synced to GitHub ${state.github.owner}/${state.github.repo} (${nowTime})`;
-                    if (notify) showToast(bn ? 'গিটহাবে সংরক্ষিত হয়েছে!' : 'Synced to GitHub!');
-                } else {
-                    el.storageSyncNote.textContent = bn
-                        ? `স্বয়ংক্রিয়ভাবে সংরক্ষিত (${nowTime}) • ${state.targetFileName}`
-                        : `Auto-saved (${nowTime}) • ${state.targetFileName}`;
-                }
-
-                updateFolderBadge();
-                return { localOk, driveOk, githubOk };
-            }
-
-            async function extractAndMergeFromAllConfiguredLocations(notify = true) {
-                const sources = [];
-                let localParsed = null;
-                let driveParsed = null;
-
-                if (folderHandle) {
-                    localParsed = await readFromLocalFolder();
-                    if (localParsed) sources.push('Local Folder');
-                }
-                if (isGdriveConnected()) {
-                    try {
-                        const folderId = parseDriveFolderId(state.gdrive.folderInput);
-                        const fileName = (state.gdrive.fileName || state.targetFileName || LOCAL_FOLDER_FILE).replace(/[^a-zA-Z0-9._-]/g, '_');
-                        driveParsed = await downloadPayloadFromGoogleDrive(gdriveAccessToken, folderId, fileName);
-                        if (driveParsed) sources.push('Google Drive');
-                    } catch (err) {
-                        console.warn('Google Drive extract warning:', err);
-                    }
-                }
-
-                let merged = [...state.expenses];
-                const applyMetaIfNewer = (parsed) => {
-                    if (parsed && parsed.meta) {
-                        if (document.activeElement !== el.projectName && parsed.meta.projectName !== undefined) {
-                            state.projectName = parsed.meta.projectName;
-                        }
-                        if (document.activeElement !== el.projectLocation && parsed.meta.projectLocation !== undefined) {
-                            state.projectLocation = parsed.meta.projectLocation;
-                        }
-                        if (parsed.meta.currency) state.currency = parsed.meta.currency;
-                        if (Array.isArray(parsed.meta.savedCustomCategories)) {
-                            state.savedCustomCategories = [...new Set([...state.savedCustomCategories, ...parsed.meta.savedCustomCategories])];
-                        }
-                        if (Array.isArray(parsed.meta.savedCustomWorkLocations)) {
-                            state.savedCustomWorkLocations = [...new Set([...state.savedCustomWorkLocations, ...parsed.meta.savedCustomWorkLocations])];
-                        }
-                    }
-                };
-
-                if (localParsed && driveParsed) {
-                    const localTime = localParsed.updatedAt || '';
-                    const driveTime = driveParsed.updatedAt || '';
-                    const localList = Array.isArray(localParsed.expenses) ? localParsed.expenses : (Array.isArray(localParsed) ? localParsed : []);
-                    const driveList = Array.isArray(driveParsed.expenses) ? driveParsed.expenses : (Array.isArray(driveParsed) ? driveParsed : []);
-
-                    if (driveTime >= localTime) {
-                        applyMetaIfNewer(localParsed);
-                        applyMetaIfNewer(driveParsed);
-                        merged = mergeExpenseLists(driveList, mergeExpenseLists(localList, merged));
-                    } else {
-                        applyMetaIfNewer(driveParsed);
-                        applyMetaIfNewer(localParsed);
-                        merged = mergeExpenseLists(localList, mergeExpenseLists(driveList, merged));
-                    }
-                } else if (localParsed) {
-                    applyMetaIfNewer(localParsed);
-                    const localList = Array.isArray(localParsed.expenses) ? localParsed.expenses : (Array.isArray(localParsed) ? localParsed : []);
-                    merged = mergeExpenseLists(localList, merged);
-                } else if (driveParsed) {
-                    applyMetaIfNewer(driveParsed);
-                    const driveList = Array.isArray(driveParsed.expenses) ? driveParsed.expenses : (Array.isArray(driveParsed) ? driveParsed : []);
-                    merged = mergeExpenseLists(driveList, merged);
-                }
-
-                state.expenses = merged;
-                saveCacheOnly();
-                syncHeaderInputsFromState();
-                renderAll();
-
-                if (folderHandle || isGdriveConnected()) {
-                    await syncAllConfiguredTargets(false, false);
-                }
-
-                if (notify && sources.length > 0) {
-                    showToast(`Extracted & synced from ${sources.join(' & ')} (${state.expenses.length} records)`);
-                }
-            }
-
-            async function selectLocalFolder() {
-                if (!('showDirectoryPicker' in window)) {
-                    showToast('Direct folder access works in Chrome/Edge desktop. Use Select File / Backup JSON on mobile.', 'error');
-                    return;
-                }
-                try {
-                    folderHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-                    updateFolderBadge();
-                    lucide.createIcons();
-
-                    await extractAndMergeFromAllConfiguredLocations(true);
-                    if (state.expenses.length === 0) {
-                        await syncAllConfiguredTargets(true, false);
-                    }
-                } catch (err) {
-                    if (err.name !== 'AbortError') {
-                        console.error('Folder selection error:', err);
-                        showToast('Failed to open local folder.', 'error');
-                    }
-                }
-            }
-
-            el.btnSelectFile.addEventListener('click', () => el.selectTargetFileInput.click());
-            el.selectTargetFileInput.addEventListener('change', async (e) => {
-                const file = e.target.files && e.target.files[0];
-                if (!file) return;
-                try {
-                    state.targetFileName = file.name;
-                    state.gdrive.fileName = file.name;
-                    const text = await file.text();
-                    if (text.trim()) {
-                        const parsed = JSON.parse(text);
-                        await applyImportedPayload(parsed, `Linked file "${file.name}"`, false);
-                    } else {
-                        saveCacheOnly();
-                        updateFolderBadge();
-                        showToast(`Target file set to "${file.name}"`);
-                    }
-                } catch (err) {
-                    showToast('Could not read selected file.', 'error');
-                } finally {
-                    el.selectTargetFileInput.value = '';
-                }
-            });
-
-            async function applyImportedPayload(parsed, successMsg, replaceExisting = true) {
-                if (!parsed || typeof parsed !== 'object') {
-                    throw new Error('Invalid JSON structure.');
-                }
-
-                const meta = parsed.meta || {};
-                if (meta.projectName !== undefined && String(meta.projectName).trim() !== '') {
-                    state.projectName = String(meta.projectName).trim();
-                } else if (parsed.projectName !== undefined && String(parsed.projectName).trim() !== '') {
-                    state.projectName = String(parsed.projectName).trim();
-                }
-
-                if (meta.projectLocation !== undefined) {
-                    state.projectLocation = String(meta.projectLocation).trim();
-                } else if (parsed.projectLocation !== undefined) {
-                    state.projectLocation = String(parsed.projectLocation).trim();
-                }
-
-                if (meta.currency) {
-                    state.currency = meta.currency;
-                } else if (parsed.currency) {
-                    state.currency = parsed.currency;
-                }
-
-                if (Array.isArray(meta.savedCustomCategories)) {
-                    const cleanedCats = meta.savedCustomCategories.map(c => String(c).trim()).filter(Boolean);
-                    state.savedCustomCategories = replaceExisting
-                        ? [...new Set(cleanedCats)]
-                        : [...new Set([...state.savedCustomCategories, ...cleanedCats])];
-                }
-
-                if (Array.isArray(meta.savedCustomWorkLocations)) {
-                    const cleanedLocs = meta.savedCustomWorkLocations.map(l => String(l).trim()).filter(Boolean);
-                    state.savedCustomWorkLocations = replaceExisting
-                        ? [...new Set(cleanedLocs)]
-                        : [...new Set([...state.savedCustomWorkLocations, ...cleanedLocs])];
-                }
-
-                if (meta.gdrive && typeof meta.gdrive === 'object') {
-                    state.gdrive = {
-                        ...state.gdrive,
-                        clientId: meta.gdrive.clientId ?? state.gdrive.clientId,
-                        folderInput: meta.gdrive.folderInput ?? state.gdrive.folderInput,
-                        fileName: meta.gdrive.fileName ?? state.gdrive.fileName,
-                        autoSave: meta.gdrive.autoSave !== undefined ? Boolean(meta.gdrive.autoSave) : state.gdrive.autoSave
-                    };
-                }
-
-                if (meta.github && typeof meta.github === 'object') {
-                    state.github = {
-                        ...state.github,
-                        owner: meta.github.owner || state.github.owner,
-                        repo: meta.github.repo || state.github.repo,
-                        path: meta.github.path || state.github.path,
-                        branch: meta.github.branch || state.github.branch,
-                        autoSync: meta.github.autoSync !== undefined ? Boolean(meta.github.autoSync) : state.github.autoSync
-                    };
-                }
-
-                const rawList = Array.isArray(parsed.expenses)
-                    ? parsed.expenses
-                    : (Array.isArray(parsed.entries) ? parsed.entries : (Array.isArray(parsed) ? parsed : []));
-                const normalizedList = rawList.map((item, i) => normalizeLegacyEntry(item, i));
-
-                state.expenses = replaceExisting
-                    ? normalizedList.sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-                    : mergeExpenseLists(normalizedList, state.expenses);
-
-                saveCacheOnly();
-                syncHeaderInputsFromState();
-                renderAll();
-
-                await syncAllConfiguredTargets(false, replaceExisting);
-                showToast(`${successMsg} (${state.expenses.length} records)`);
-            }
-
-            el.btnSelectFolder.addEventListener('click', selectLocalFolder);
-            el.btnSaveFolder.addEventListener('click', async () => {
-                if (!folderHandle && isGdriveConfigured() && !isGdriveConnected()) {
-                    await connectGoogleDriveAndSync('save');
-                    return;
-                }
-                if (!folderHandle && !isGdriveConnected() && isGithubConfigured()) {
-                    await pushToGithubWithRetry(true, false);
-                    return;
-                }
-                await syncAllConfiguredTargets(true, false);
-            });
-
-            el.btnBackupJson.addEventListener('click', () => {
-                const blob = new Blob([JSON.stringify(buildExportPayload(), null, 2)], { type: 'application/json;charset=utf-8;' });
-                downloadBlob(blob, state.targetFileName || `buildledger_backup_${getTodayISO()}.json`);
-                showToast('JSON file saved.');
-            });
-
-            el.btnImportJson.addEventListener('click', () => el.importJsonInput.click());
-            el.importJsonInput.addEventListener('change', async (e) => {
-                const file = e.target.files && e.target.files[0];
-                if (!file) return;
-                try {
-                    state.targetFileName = file.name;
-                    const text = await file.text();
-                    const parsed = JSON.parse(text);
-                    await applyImportedPayload(parsed, 'Restored & uploaded backup data', true);
-                } catch (err) {
-                    showToast(err.message || 'Invalid JSON backup file.', 'error');
-                } finally {
-                    el.importJsonInput.value = '';
                 }
             });
 
@@ -2907,267 +2381,29 @@
                     localStorage.setItem(STORAGE_PREFS_KEY, JSON.stringify({
                         lang: state.lang,
                         fontScale: state.fontScale,
-                        targetFileName: state.targetFileName,
                         savedCustomCategories: state.savedCustomCategories,
                         savedCustomWorkLocations: state.savedCustomWorkLocations,
-                        gdrive: state.gdrive,
                         github: state.github
                     }));
                     return true;
                 } catch (err) {
-                    showToast('Browser cache full! Link a folder or download JSON backup.', 'error');
+                    showToast('Browser cache full! Clear old receipt attachments or sync to GitHub.', 'error');
                     return false;
                 }
-            }
-
-            function scheduleDualStorageSync() {
-                clearTimeout(gdriveSyncTimer);
-                gdriveSyncTimer = setTimeout(() => {
-                    syncAllConfiguredTargets(false, false);
-                }, 250);
             }
 
             function saveState(syncExternal = true) {
                 const cached = saveCacheOnly();
                 const nowTime = formatDigitsForLang(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
-                if (syncExternal && (folderHandle || isGdriveConnected())) {
-                    scheduleDualStorageSync();
-                } else if (syncExternal && isGithubConfigured() && state.github.autoSync !== false) {
+                if (syncExternal && isGithubConfigured() && state.github.autoSync !== false) {
                     scheduleGithubSync();
                 } else {
                     el.storageSyncNote.textContent = state.lang === 'bn'
-                        ? `স্বয়ংক্রিয়ভাবে সংরক্ষিত (${nowTime}) • ${state.targetFileName}`
-                        : `Auto-saved (${nowTime}) • ${state.targetFileName}`;
+                        ? `সংরক্ষিত (${nowTime})`
+                        : `Saved (${nowTime})`;
                 }
                 return cached;
             }
-
-            // =================================================================
-            // DIRECT GOOGLE DRIVE FOLDER SYNC & SAVE INTEGRATION
-            // =================================================================
-            function parseDriveFolderId(input) {
-                const trimmed = String(input || '').trim();
-                if (!trimmed) return '';
-                const match = trimmed.match(/folders\/([a-zA-Z0-9_-]+)/);
-                return match ? match[1] : trimmed;
-            }
-
-            function openGdriveModal() {
-                el.gdClientId.value = state.gdrive.clientId || '';
-                el.gdFolderInput.value = state.gdrive.folderInput || '';
-                el.gdFilename.value = state.gdrive.fileName || state.targetFileName || LOCAL_FOLDER_FILE;
-                el.gdAutoSave.checked = state.gdrive.autoSave !== false;
-                el.gdriveModal.classList.remove('hidden');
-                el.gdriveModal.classList.add('flex');
-            }
-
-            function closeGdriveModal() {
-                el.gdriveModal.classList.add('hidden');
-                el.gdriveModal.classList.remove('flex');
-            }
-
-            el.btnOpenGdrive.addEventListener('click', openGdriveModal);
-            el.gdClose.addEventListener('click', closeGdriveModal);
-            el.gdCancel.addEventListener('click', closeGdriveModal);
-            el.gdriveModal.addEventListener('click', (e) => {
-                if (e.target === el.gdriveModal) closeGdriveModal();
-            });
-
-            function loadGoogleIdentityScript() {
-                return new Promise((resolve, reject) => {
-                    if (window.google && window.google.accounts && window.google.accounts.oauth2) {
-                        resolve();
-                        return;
-                    }
-                    const existing = document.getElementById('gis-script');
-                    if (existing) {
-                        existing.addEventListener('load', () => resolve());
-                        existing.addEventListener('error', () => reject(new Error('Failed to load Google Identity Services.')));
-                        return;
-                    }
-                    const script = document.createElement('script');
-                    script.id = 'gis-script';
-                    script.src = 'https://accounts.google.com/gsi/client';
-                    script.async = true;
-                    script.defer = true;
-                    script.onload = () => resolve();
-                    script.onerror = () => reject(new Error('Failed to load Google Identity Services.'));
-                    document.head.appendChild(script);
-                });
-            }
-
-            async function findGoogleDriveFile(accessToken, folderId, fileName) {
-                let query = `name = '${fileName.replace(/'/g, "\\'")}' and trashed = false`;
-                if (folderId) query += ` and '${folderId}' in parents`;
-
-                const searchRes = await fetch(
-                    `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(query)}&fields=files(id,name,modifiedTime)`,
-                    { headers: { Authorization: `Bearer ${accessToken}` } }
-                );
-                if (!searchRes.ok) throw new Error('Failed to search Google Drive folder.');
-                const searchData = await searchRes.json();
-                return (searchData.files && searchData.files[0]) || null;
-            }
-
-            async function downloadPayloadFromGoogleDrive(accessToken, folderId, fileName) {
-                const existingFile = await findGoogleDriveFile(accessToken, folderId, fileName);
-                if (!existingFile) return null;
-
-                const downloadRes = await fetch(
-                    `https://www.googleapis.com/drive/v3/files/${existingFile.id}?alt=media`,
-                    { headers: { Authorization: `Bearer ${accessToken}` } }
-                );
-                if (!downloadRes.ok) throw new Error('Failed to extract file from Google Drive.');
-                const text = await downloadRes.text();
-                if (!text.trim()) return null;
-                return JSON.parse(text);
-            }
-
-            async function uploadPayloadToGoogleDrive(accessToken, folderId, fileName, jsonText) {
-                const existingFile = await findGoogleDriveFile(accessToken, folderId, fileName);
-
-                if (existingFile) {
-                    const updateRes = await fetch(
-                        `https://www.googleapis.com/upload/drive/v3/files/${existingFile.id}?uploadType=media`,
-                        {
-                            method: 'PATCH',
-                            headers: {
-                                Authorization: `Bearer ${accessToken}`,
-                                'Content-Type': 'application/json'
-                            },
-                            body: jsonText
-                        }
-                    );
-                    if (!updateRes.ok) throw new Error('Failed to update file in Google Drive.');
-                    return existingFile.name;
-                } else {
-                    const metadata = {
-                        name: fileName,
-                        mimeType: 'application/json',
-                        ...(folderId ? { parents: [folderId] } : {})
-                    };
-                    const boundary = '-------BuildLedgerBoundary' + Date.now();
-                    const body =
-                        `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n` +
-                        `--${boundary}\r\nContent-Type: application/json\r\n\r\n${jsonText}\r\n` +
-                        `--${boundary}--`;
-
-                    const createRes = await fetch(
-                        'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',
-                        {
-                            method: 'POST',
-                            headers: {
-                                Authorization: `Bearer ${accessToken}`,
-                                'Content-Type': `multipart/related; boundary=${boundary}`
-                            },
-                            body
-                        }
-                    );
-                    if (!createRes.ok) throw new Error('Failed to upload file to Google Drive.');
-                    const created = await createRes.json();
-                    return created.name;
-                }
-            }
-
-            async function connectGoogleDriveAndSync(actionMode = 'both') {
-                const clientId = state.gdrive.clientId;
-                if (!clientId) {
-                    showToast('Please enter a Google OAuth Client ID first.', 'error');
-                    return;
-                }
-                await loadGoogleIdentityScript();
-
-                const runPostAuth = async () => {
-                    updateFolderBadge();
-                    if (actionMode === 'extract') {
-                        await extractAndMergeFromAllConfiguredLocations(true);
-                    } else if (actionMode === 'both') {
-                        await extractAndMergeFromAllConfiguredLocations(false);
-                        await syncAllConfiguredTargets(true, false);
-                    } else {
-                        await syncAllConfiguredTargets(true, false);
-                    }
-                    closeGdriveModal();
-                };
-
-                if (isGdriveConnected()) {
-                    await runPostAuth();
-                    el.gdUploadBtn.disabled = false;
-                    el.gdLoadBtn.disabled = false;
-                    return;
-                }
-
-                const tokenClient = window.google.accounts.oauth2.initTokenClient({
-                    client_id: clientId,
-                    scope: 'https://www.googleapis.com/auth/drive.file',
-                    callback: async (tokenResponse) => {
-                        try {
-                            if (!tokenResponse || !tokenResponse.access_token) {
-                                throw new Error('Google Drive authorization cancelled.');
-                            }
-                            gdriveAccessToken = tokenResponse.access_token;
-                            const expiresInSec = Number(tokenResponse.expires_in) || 3500;
-                            gdriveTokenExpiry = Date.now() + Math.max(60, expiresInSec - 60) * 1000;
-                            await runPostAuth();
-                        } catch (err) {
-                            showToast(err.message || 'Google Drive sync failed.', 'error');
-                        } finally {
-                            el.gdUploadBtn.disabled = false;
-                            el.gdLoadBtn.disabled = false;
-                        }
-                    }
-                });
-                tokenClient.requestAccessToken({ prompt: '' });
-            }
-
-            function persistGdriveModalFields() {
-                const clientId = el.gdClientId.value.trim();
-                const folderInput = el.gdFolderInput.value.trim();
-                const fileName = (el.gdFilename.value.trim() || state.targetFileName || LOCAL_FOLDER_FILE).replace(/[^a-zA-Z0-9._-]/g, '_');
-                const autoSave = Boolean(el.gdAutoSave.checked);
-
-                state.gdrive = { clientId, folderInput, fileName, autoSave };
-                state.targetFileName = fileName;
-                saveCacheOnly();
-                updateFolderBadge();
-                return clientId;
-            }
-
-            el.gdUploadBtn.addEventListener('click', async () => {
-                const clientId = persistGdriveModalFields();
-                if (!clientId) {
-                    showToast('Please enter a Google OAuth Client ID first.', 'error');
-                    el.gdClientId.focus();
-                    return;
-                }
-                try {
-                    el.gdUploadBtn.disabled = true;
-                    el.gdLoadBtn.disabled = true;
-                    await connectGoogleDriveAndSync('both');
-                } catch (err) {
-                    showToast(err.message || 'Could not initialize Google Drive.', 'error');
-                    el.gdUploadBtn.disabled = false;
-                    el.gdLoadBtn.disabled = false;
-                }
-            });
-
-            el.gdLoadBtn.addEventListener('click', async () => {
-                const clientId = persistGdriveModalFields();
-                if (!clientId) {
-                    showToast('Please enter a Google OAuth Client ID first.', 'error');
-                    el.gdClientId.focus();
-                    return;
-                }
-                try {
-                    el.gdUploadBtn.disabled = true;
-                    el.gdLoadBtn.disabled = true;
-                    await connectGoogleDriveAndSync('extract');
-                } catch (err) {
-                    showToast(err.message || 'Could not extract from Google Drive.', 'error');
-                    el.gdUploadBtn.disabled = false;
-                    el.gdLoadBtn.disabled = false;
-                }
-            });
 
             // =================================================================
             // FULL BILINGUAL SWITCHING (ENGLISH / বাংলা — INCLUDING DROPDOWNS)
@@ -3290,12 +2526,8 @@
                     el.langBnBtn.className = 'bn-font h-9 px-2.5 rounded-lg text-sm font-bold text-slate-700 hover:text-slate-900 transition-all cursor-pointer';
                 }
 
-                el.lblBtnFolder.textContent = bn ? 'ফোল্ডার' : 'Folder';
-                el.lblBtnSelectFile.textContent = bn ? 'ফাইল নির্বাচন' : 'Select File';
-                el.lblBtnSaveFolder.textContent = bn ? 'সেভ' : 'Save';
-                el.lblBtnGdrive.textContent = bn ? 'ড্রাইভ' : 'Drive';
+                el.lblBtnSaveFolder.textContent = bn ? 'পুশ' : 'Push';
                 el.lblBtnGithub.textContent = bn ? 'গিটহাব সিঙ্ক' : 'GitHub Sync';
-                el.lblBtnImport.textContent = bn ? 'রিস্টোর' : 'Restore';
                 el.btnToday.textContent = bn ? 'আজ' : 'Today';
                 el.lblBtnExport.textContent = bn ? 'এক্সপোর্ট' : 'Export';
                 el.lblBtnPrint.textContent = bn ? 'প্রিন্ট' : 'Print';
@@ -3378,14 +2610,13 @@
                 el.emptyTitle.textContent = bn ? 'কোনো ব্যয়ের হিসাব পাওয়া যায়নি' : 'No expenditure records found';
                 el.emptyDesc.textContent = bn ? 'বাম পাশের ফর্ম থেকে নতুন ব্যয় যোগ করুন অথবা সময়কাল পরিবর্তন করুন।' : 'Log a new construction expense using the form, switch period range, or load sample records to explore.';
                 el.lblBtnSample.textContent = bn ? 'নমুনা নির্মাণ ব্যয় লোড করুন' : 'Load Sample Construction Records';
-                el.btnBackupJson.textContent = bn ? 'JSON ব্যাকআপ' : 'Backup JSON';
                 el.btnLoadSampleFooter.textContent = bn ? '+ নমুনা তথ্য' : '+ Sample Data';
                 el.btnClearAll.textContent = bn ? 'সব মুছুন' : 'Clear All';
                 el.lblSubtotal.textContent = bn ? 'তালিকার মোট ব্যয়:' : 'Filtered Subtotal:';
 
                 el.footerAutosaveLabel.textContent = bn
-                    ? 'ব্রাউজার ও সংযুক্ত স্টোরেজে স্বয়ংক্রিয়ভাবে সংরক্ষিত হচ্ছে'
-                    : 'Auto-saved to browser & linked storage';
+                    ? 'গিটহাব রিপোজিটরিতে সিঙ্ক হচ্ছে'
+                    : 'Synced with GitHub repository';
                 el.footerAttribution.textContent = bn
                     ? 'কনসেপচুয়ালাইজড বাই রবিউল ইসলাম'
                     : 'conceptualized by Rabiul Islam';
@@ -5003,228 +4234,221 @@
                 if (e.target === el.exportModal) closeExportModal();
             });
 
-            function downloadBlob(blob, filename) {
+            function triggerFileDownload(content, filename, mimeType) {
+                const blob = new Blob([content], { type: mimeType });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
                 a.download = filename;
                 document.body.appendChild(a);
                 a.click();
-                document.body.removeChild(a);
+                a.remove();
                 setTimeout(() => URL.revokeObjectURL(url), 1000);
-            }
-
-            function exportAsCSV(rows, includeSummary) {
-                const headers = [
-                    'Date', 'Location of Work', 'Category', 'Description', 'Amount Mode',
-                    'Quantity', 'Unit', 'Unit Rate', 'Extra Amount', 'Extra Reason',
-                    'Total Amount', 'Paid Amount', 'Due Amount', 'Payment Mode',
-                    'Payment Status', 'Vendor / Remarks', 'Receipts Count'
-                ];
-                const escapeCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-                const lines = [headers.map(escapeCell).join(',')];
-
-                rows.forEach(r => {
-                    const paid = getPaidAmountForEntry(r);
-                    const due = getDueAmountForEntry(r);
-                    lines.push([
-                        r.date,
-                        r.workLocation || '',
-                        r.category,
-                        r.description,
-                        r.amountMode || 'rate',
-                        r.qty ?? 0,
-                        r.unit || '',
-                        r.rate ?? 0,
-                        r.extraAmount || 0,
-                        r.extraReason || '',
-                        (Number(r.total) || 0).toFixed(2),
-                        paid.toFixed(2),
-                        due.toFixed(2),
-                        r.mode,
-                        r.status,
-                        r.vendor || '',
-                        getEntryAttachments(r).length
-                    ].map(escapeCell).join(','));
-                });
-
-                if (includeSummary) {
-                    const totalSum = rows.reduce((a, b) => a + (Number(b.total) || 0), 0);
-                    const paidSum = rows.reduce((a, b) => a + getPaidAmountForEntry(b), 0);
-                    const dueSum = rows.reduce((a, b) => a + getDueAmountForEntry(b), 0);
-                    lines.push([]);
-                    lines.push(['Summary', 'Grand Total', state.currency, totalSum.toFixed(2)].map(escapeCell).join(','));
-                    lines.push(['Summary', 'Paid Total', state.currency, paidSum.toFixed(2)].map(escapeCell).join(','));
-                    lines.push(['Summary', 'Credit / Due Total', state.currency, dueSum.toFixed(2)].map(escapeCell).join(','));
-                }
-
-                const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-                downloadBlob(blob, `buildledger_report_${getTodayISO()}.csv`);
-            }
-
-            function exportAsXLS(rows, includeSummary) {
-                const totalSum = rows.reduce((a, b) => a + (Number(b.total) || 0), 0);
-                const paidSum = rows.reduce((a, b) => a + getPaidAmountForEntry(b), 0);
-                const dueSum = rows.reduce((a, b) => a + getDueAmountForEntry(b), 0);
-
-                const bodyRows = rows.map((r, i) => {
-                    const paid = getPaidAmountForEntry(r);
-                    const due = getDueAmountForEntry(r);
-                    const atts = getEntryAttachments(r);
-                    return `
-                        <tr>
-                            <td>${i + 1}</td>
-                            <td>${escapeHTML(r.date)}</td>
-                            <td>${escapeHTML(r.workLocation || '')}</td>
-                            <td>${escapeHTML(r.category)}</td>
-                            <td>${escapeHTML(r.description)}</td>
-                            <td style="text-align:right">${Number(r.qty) || 0}</td>
-                            <td>${escapeHTML(r.unit || '')}</td>
-                            <td style="text-align:right">${(Number(r.rate) || 0).toFixed(2)}</td>
-                            <td style="text-align:right">${(Number(r.extraAmount) || 0).toFixed(2)}</td>
-                            <td>${escapeHTML(r.extraReason || '')}</td>
-                            <td style="text-align:right;font-weight:bold">${(Number(r.total) || 0).toFixed(2)}</td>
-                            <td style="text-align:right">${paid.toFixed(2)}</td>
-                            <td style="text-align:right">${due.toFixed(2)}</td>
-                            <td>${escapeHTML(r.mode)}</td>
-                            <td>${escapeHTML(r.status)}</td>
-                            <td>${escapeHTML(r.vendor || '')}</td>
-                            <td style="text-align:center">${atts.length}</td>
-                        </tr>
-                    `;
-                }).join('');
-
-                const summaryBlock = includeSummary ? `
-                    <tfoot>
-                        <tr style="background:#f1f5f9;font-weight:bold">
-                            <td colspan="10" style="text-align:right">Grand Total (${escapeHTML(state.currency)}):</td>
-                            <td style="text-align:right">${totalSum.toFixed(2)}</td>
-                            <td style="text-align:right">${paidSum.toFixed(2)}</td>
-                            <td style="text-align:right">${dueSum.toFixed(2)}</td>
-                            <td colspan="4"></td>
-                        </tr>
-                    </tfoot>
-                ` : '';
-
-                const html = `
-                    <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
-                    <head>
-                        <meta charset="utf-8">
-                        <style>
-                            table { border-collapse: collapse; font-family: Arial, sans-serif; font-size: 11pt; }
-                            th { background: #0f172a; color: #fbbf24; border: 1px solid #334155; padding: 8px; }
-                            td { border: 1px solid #cbd5e1; padding: 6px 8px; }
-                        </style>
-                    </head>
-                    <body>
-                        <h2>${escapeHTML(state.projectName || 'BuildLedger Report')}</h2>
-                        <p>${escapeHTML(state.projectLocation || '')}</p>
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>#</th><th>Date</th><th>Location</th><th>Category</th><th>Description</th>
-                                    <th>Qty</th><th>Unit</th><th>Rate</th><th>Extra</th><th>Extra Reason</th>
-                                    <th>Total</th><th>Paid</th><th>Due</th><th>Mode</th><th>Status</th>
-                                    <th>Vendor / Remarks</th><th>Receipts</th>
-                                </tr>
-                            </thead>
-                            <tbody>${bodyRows}</tbody>
-                            ${summaryBlock}
-                        </table>
-                    </body>
-                    </html>
-                `;
-
-                const blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
-                downloadBlob(blob, `buildledger_report_${getTodayISO()}.xls`);
             }
 
             el.emDownload.addEventListener('click', () => {
                 const rows = getExportMatchingEntries();
                 if (rows.length === 0) return;
+
+                const includeSummary = el.emSummary.checked;
+                const totalSum = rows.reduce((a, b) => a + (Number(b.total) || 0), 0);
+                const paidSum = rows.reduce((a, b) => a + getPaidAmountForEntry(b), 0);
+                const dueSum = rows.reduce((a, b) => a + getDueAmountForEntry(b), 0);
+                const safeSlug = (state.projectName || 'BuildLedger').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'buildledger';
+
                 if (selectedExportFormat === 'csv') {
-                    exportAsCSV(rows, el.emSummary.checked);
+                    const headers = ['Date', 'Location of Work', 'Category', 'Description', 'Qty', 'Unit', 'Rate', 'Extra Amount', 'Extra Reason', 'Total', 'Paid', 'Due', 'Mode', 'Status', 'Vendor / Remarks', 'Receipts'];
+                    const csvRows = [headers.join(',')];
+                    rows.forEach(r => {
+                        const attNames = getEntryAttachments(r).map(a => a.name).join('; ');
+                        const cells = [
+                            r.date,
+                            r.workLocation || '',
+                            r.category,
+                            r.description,
+                            r.amountMode === 'whole' && !r.hasQty ? '' : (r.qty ?? ''),
+                            r.unit || '',
+                            r.amountMode === 'whole' && !r.hasRate ? '' : (r.rate ?? ''),
+                            r.extraAmount || 0,
+                            r.extraReason || '',
+                            (Number(r.total) || 0).toFixed(2),
+                            getPaidAmountForEntry(r).toFixed(2),
+                            getDueAmountForEntry(r).toFixed(2),
+                            r.mode,
+                            r.status,
+                            r.vendor || '',
+                            attNames
+                        ].map(val => `"${String(val ?? '').replace(/"/g, '""')}"`);
+                        csvRows.push(cells.join(','));
+                    });
+                    if (includeSummary) {
+                        csvRows.push('');
+                        csvRows.push(`"Grand Total (${state.currency})","","","","","","",${totalSum.toFixed(2)}`);
+                        csvRows.push(`"Paid Total (${state.currency})","","","","","","",${paidSum.toFixed(2)}`);
+                        csvRows.push(`"Credit / Due Balance (${state.currency})","","","","","","",${dueSum.toFixed(2)}`);
+                    }
+                    triggerFileDownload('\uFEFF' + csvRows.join('\r\n'), `${safeSlug}-expenditure.csv`, 'text/csv;charset=utf-8;');
+                    showToast('CSV report downloaded.');
                 } else {
-                    exportAsXLS(rows, el.emSummary.checked);
+                    const htmlRows = rows.map(r => {
+                        const attNames = getEntryAttachments(r).map(a => a.name).join(', ');
+                        return `<tr>
+                            <td>${escapeHTML(r.date)}</td>
+                            <td>${escapeHTML(r.workLocation || '—')}</td>
+                            <td>${escapeHTML(r.category)}</td>
+                            <td>${escapeHTML(r.description)}</td>
+                            <td style="text-align:right">${r.amountMode === 'whole' && !r.hasQty ? '—' : escapeHTML(r.qty)}</td>
+                            <td>${escapeHTML(r.unit || '—')}</td>
+                            <td style="text-align:right">${r.amountMode === 'whole' && !r.hasRate ? '—' : (Number(r.rate) || 0).toFixed(2)}</td>
+                            <td style="text-align:right">${(Number(r.extraAmount) || 0).toFixed(2)}</td>
+                            <td>${escapeHTML(r.extraReason || '—')}</td>
+                            <td style="text-align:right;font-weight:bold">${(Number(r.total) || 0).toFixed(2)}</td>
+                            <td style="text-align:right">${getPaidAmountForEntry(r).toFixed(2)}</td>
+                            <td style="text-align:right">${getDueAmountForEntry(r).toFixed(2)}</td>
+                            <td>${escapeHTML(r.mode)}</td>
+                            <td>${escapeHTML(r.status)}</td>
+                            <td>${escapeHTML(r.vendor || '—')}</td>
+                            <td>${escapeHTML(attNames || 'None')}</td>
+                        </tr>`;
+                    }).join('');
+
+                    const summaryHtml = includeSummary ? `
+                        <tfoot>
+                            <tr style="background:#fef3c7;font-weight:bold">
+                                <td colspan="9">Grand Total (${escapeHTML(state.currency)})</td>
+                                <td style="text-align:right">${totalSum.toFixed(2)}</td>
+                                <td style="text-align:right">${paidSum.toFixed(2)}</td>
+                                <td style="text-align:right">${dueSum.toFixed(2)}</td>
+                                <td colspan="4"></td>
+                            </tr>
+                        </tfoot>
+                    ` : '';
+
+                    const xlsDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+                        <head><meta charset="UTF-8"><style>
+                            table { border-collapse: collapse; font-family: Arial, sans-serif; font-size: 11pt; }
+                            th { background: #0f172a; color: #ffffff; border: 1px solid #334155; padding: 8px; }
+                            td { border: 1px solid #cbd5e1; padding: 6px 8px; }
+                        </style></head>
+                        <body>
+                            <h2>${escapeHTML(state.projectName)} — Site Expenditure Report</h2>
+                            <p>${escapeHTML(state.projectLocation)} | Range: ${escapeHTML(el.emFrom.value || '—')} to ${escapeHTML(el.emTo.value || '—')}</p>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th><th>Location</th><th>Category</th><th>Description</th><th>Qty</th><th>Unit</th><th>Rate</th><th>Extra</th><th>Extra Reason</th><th>Total</th><th>Paid</th><th>Due</th><th>Mode</th><th>Status</th><th>Vendor / Remarks</th><th>Receipts</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${htmlRows}</tbody>
+                                ${summaryHtml}
+                            </table>
+                        </body></html>`;
+                    triggerFileDownload('\uFEFF' + xlsDoc, `${safeSlug}-expenditure.xls`, 'application/vnd.ms-excel;charset=utf-8;');
+                    showToast('Excel (.xls) report downloaded.');
                 }
                 closeExportModal();
-                showToast(`Exported ${rows.length} ${rows.length === 1 ? 'record' : 'records'}.`);
             });
 
             // =================================================================
-            // SAMPLE DATA, CLEAR ALL, HEADER SYNC & FONT SCALE
+            // SAMPLE DATA & CLEAR ALL
             // =================================================================
             function loadSampleData() {
-                const baseDate = state.selectedDate || getTodayISO();
+                const d0 = state.selectedDate || getTodayISO();
+                const d1 = shiftDateISO(d0, -2);
+                const d2 = shiftDateISO(d0, -5);
                 const samples = [
                     {
                         id: 'exp-sample-1',
-                        date: baseDate,
-                        workLocation: 'Ground Floor',
+                        date: d0,
+                        workLocation: 'First Floor',
                         category: 'Cement & Concrete',
-                        description: '50kg OPC Cement Bags',
-                        qty: 40,
+                        description: '50kg OPC Cement Bags (Slab Casting)',
+                        qty: 80,
                         hasQty: true,
                         unit: 'Bags',
-                        rate: 530,
+                        rate: 540,
                         hasRate: true,
                         amountMode: 'rate',
-                        baseTotal: 21200,
-                        extraAmount: 450,
-                        extraReason: 'Unloading & stacking labor',
-                        total: 21650,
-                        paidAmount: 21650,
-                        mode: 'Cash',
+                        baseTotal: 43200,
+                        extraAmount: 0,
+                        extraReason: '',
+                        total: 43200,
+                        paidAmount: 43200,
+                        mode: 'Bank Transfer',
                         status: 'Paid',
-                        vendor: 'Padma Building Suppliers • Memo #108',
+                        vendor: 'Padma Cement Agencies • Challan #118',
                         attachments: [],
                         attachment: null,
                         updatedAt: new Date().toISOString()
                     },
                     {
                         id: 'exp-sample-2',
-                        date: baseDate,
+                        date: d0,
                         workLocation: 'First Floor',
-                        category: 'Steel & Rebar',
-                        description: '16mm Deformed Rebar (500W)',
-                        qty: 1.5,
+                        category: 'Labor / Masons',
+                        description: 'Head Mason & Helper Daily Crew (6 Masons + 8 Helpers)',
+                        qty: 14,
                         hasQty: true,
-                        unit: 'Tons',
-                        rate: 92000,
+                        unit: 'Days',
+                        rate: 850,
                         hasRate: true,
                         amountMode: 'rate',
-                        baseTotal: 138000,
+                        baseTotal: 11900,
                         extraAmount: 0,
                         extraReason: '',
-                        total: 138000,
-                        paidAmount: 80000,
-                        mode: 'Bank Transfer',
+                        total: 11900,
+                        paidAmount: 6000,
+                        mode: 'Cash',
                         status: 'Partial',
-                        vendor: 'Bengal Steel Traders • Challan #59',
+                        vendor: 'Sardar Karim • Weekly Muster',
                         attachments: [],
                         attachment: null,
                         updatedAt: new Date().toISOString()
                     },
                     {
                         id: 'exp-sample-3',
-                        date: shiftDateISO(baseDate, -1),
-                        workLocation: 'First Floor',
-                        category: 'Labor / Masons',
-                        description: 'Mason & Helper Daily Shift (6 Masons + 6 Helpers)',
-                        qty: 1,
-                        hasQty: false,
-                        unit: 'Lump Sum',
-                        rate: 0,
-                        hasRate: false,
-                        amountMode: 'whole',
-                        baseTotal: 9600,
+                        date: d1,
+                        workLocation: 'Ground Floor',
+                        category: 'Steel & Rebar',
+                        description: '16mm 500W Deformed Steel Bar',
+                        qty: 2.5,
+                        hasQty: true,
+                        unit: 'Tons',
+                        rate: 92000,
+                        hasRate: true,
+                        amountMode: 'rate',
+                        baseTotal: 230000,
                         extraAmount: 0,
                         extraReason: '',
-                        total: 9600,
+                        total: 230000,
                         paidAmount: 0,
-                        mode: 'Mobile Banking / bKash / Nagad',
+                        mode: 'Cheque',
                         status: 'Credit / Due',
-                        vendor: 'Karim Sarder (Lead Mason)',
+                        vendor: 'Bengal Steel Traders • Bill #89',
+                        attachments: [],
+                        attachment: null,
+                        updatedAt: new Date().toISOString()
+                    },
+                    {
+                        id: 'exp-sample-4',
+                        date: d2,
+                        workLocation: 'Boundary / Gate',
+                        category: 'Sand & Bricks',
+                        description: 'First Class Bricks & Sylhet Sand Delivery',
+                        qty: 5,
+                        hasQty: true,
+                        unit: 'Trips',
+                        rate: 14500,
+                        hasRate: true,
+                        amountMode: 'rate',
+                        baseTotal: 72500,
+                        extraAmount: 0,
+                        extraReason: '',
+                        total: 72500,
+                        paidAmount: 72500,
+                        mode: 'Mobile Banking / bKash / Nagad',
+                        status: 'Paid',
+                        vendor: 'Uttara Building Supply',
                         attachments: [],
                         attachment: null,
                         updatedAt: new Date().toISOString()
@@ -5235,27 +4459,33 @@
                 saveState(true);
                 populateTranslatedDropdowns();
                 renderAll();
-                showToast(state.lang === 'bn' ? 'নমুনা নির্মাণ ব্যয় যুক্ত হয়েছে' : 'Sample construction records loaded');
+                showToast('Sample construction records loaded.');
             }
 
             el.btnLoadSample.addEventListener('click', loadSampleData);
             el.btnLoadSampleFooter.addEventListener('click', loadSampleData);
 
             el.btnClearAll.addEventListener('click', () => {
-                if (state.expenses.length === 0) return;
+                if (state.expenses.length === 0) {
+                    showToast('Ledger is already empty.');
+                    return;
+                }
                 openConfirm(
                     'Clear All Expenditure Records',
-                    'Are you sure you want to delete all saved expenditure records? Your project title, location, and preferences will remain.',
+                    `This will permanently remove all ${state.expenses.length} expenditure entries. Are you sure?`,
                     () => {
                         state.expenses = [];
                         resetFormToCreate();
                         saveState(true);
                         renderAll();
-                        showToast('All expenditure records cleared');
+                        showToast('All expenditure records cleared.');
                     }
                 );
             });
 
+            // =================================================================
+            // HEADER METADATA & FONT SCALE LISTENERS
+            // =================================================================
             function autoResizeProjectLocation() {
                 if (!el.projectLocation) return;
                 el.projectLocation.style.height = 'auto';
@@ -5264,15 +4494,15 @@
 
             el.projectName.addEventListener('input', (e) => {
                 state.projectName = e.target.value;
-                renderPrintBanner();
                 saveState(true);
+                renderPrintBanner();
             });
 
             el.projectLocation.addEventListener('input', (e) => {
                 state.projectLocation = e.target.value;
                 autoResizeProjectLocation();
-                renderPrintBanner();
                 saveState(true);
+                renderPrintBanner();
             });
 
             el.currencySelect.addEventListener('change', (e) => {
@@ -5283,37 +4513,28 @@
             });
 
             function updateFontScaleUI() {
-                document.documentElement.style.fontSize = `${(state.fontScale / 100) * 16}px`;
-                el.btnFontReset.textContent = `${formatDigitsForLang(state.fontScale)}%`;
+                document.documentElement.style.fontSize = `${(16 * state.fontScale) / 100}px`;
+                if (el.btnFontReset) {
+                    el.btnFontReset.textContent = `${formatDigitsForLang(state.fontScale)}%`;
+                }
             }
 
-            function changeFontScale(nextScale) {
-                state.fontScale = Math.max(80, Math.min(140, nextScale));
+            function setFontScale(nextScale) {
+                const clamped = Math.max(80, Math.min(140, Math.round(nextScale / 5) * 5));
+                state.fontScale = clamped;
                 updateFontScaleUI();
                 saveCacheOnly();
             }
 
-            el.btnFontDec.addEventListener('click', () => changeFontScale(state.fontScale - 5));
-            el.btnFontReset.addEventListener('click', () => changeFontScale(100));
-            el.btnFontInc.addEventListener('click', () => changeFontScale(state.fontScale + 5));
-
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    stopSpeechRecognition();
-                    closeConfirm();
-                    closeReceiptViewer();
-                    closeGdriveModal();
-                    closeGithubModal();
-                    closeExportModal();
-                    closeExtraExpenditureModal(true);
-                    closeSaveDropdownPrompt();
-                }
-            });
+            if (el.btnFontDec) el.btnFontDec.addEventListener('click', () => setFontScale(state.fontScale - 10));
+            if (el.btnFontReset) el.btnFontReset.addEventListener('click', () => setFontScale(100));
+            if (el.btnFontInc) el.btnFontInc.addEventListener('click', () => setFontScale(state.fontScale + 10));
 
             // =================================================================
             // INITIALIZATION
             // =================================================================
             migrateAndLoadAllData();
+            updateFontScaleUI();
 
             el.projectName.value = state.projectName;
             el.projectLocation.value = state.projectLocation;
@@ -5324,9 +4545,15 @@
             el.customRangeFrom.value = state.rangeFrom;
             el.customRangeTo.value = state.rangeTo;
 
+            populateTranslatedDropdowns();
+            applyAmountModeState('rate');
             updateRangeButtonsUI();
-            updateFontScaleUI();
             applyLanguage(state.lang);
+
+            if (isGithubConfigured()) {
+                pullFromGithub(false).catch(() => {});
+            }
+
             lucide.createIcons();
         })();
     </script>
